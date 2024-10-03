@@ -1,0 +1,5 @@
+# basic PAM configuration for Alpine.
+
+account required pam_unix.so broken_shadow
+account required pam_nologin.so
+account [default=bad success=ok] pam_winbind.so debug debug_state

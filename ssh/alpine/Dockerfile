@@ -1,0 +1,47 @@
+# Start from alpine as buildbusybox
+FROM alpine AS buildbusybox
+# Build busybox with pam support
+RUN apk update && apk add git gcc musl-dev make linux-headers
+
+RUN git clone https://github.com/mirror/busybox.git && \
+    cd busybox && \
+    make defconfig && \
+    sed -i 's/# CONFIG_FEATURE_PAM is not set/CONFIG_FEATURE_PAM=y/' .config && \
+    make && \
+    make install
+
+# Start from alpine
+FROM alpine
+# Install nss-pam-ldapd and pam-krb5
+RUN apk update && apk add \
+    heimdal \
+    linux-pam \
+    musl-nscd \
+    openrc \
+    openssh-server-krb5 \
+    pam-krb5 \
+    pam-winbind \
+    samba \
+    samba-libnss-winbind \
+    samba-winbind \
+    samba-winbind-clients \
+    sysklogd \
+    --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing/
+
+RUN mkdir -p /run/openrc && touch /run/openrc/softlevel && \
+    ln -s /usr/sbin/sshd.krb5 /usr/sbin/sshd
+
+#Copy busybox and openssh from buildbusybox and buildssh
+COPY --from=buildbusybox /bin/busybox /bin/busybox
+COPY ./ssh/etc/krb5.conf /etc/krb5.conf
+COPY ./ssh/etc/pam.d/base-session /etc/pam.d/base-session
+COPY ./ssh/etc/ssh/sshd_config.d/sshd_config.conf /etc/ssh/sshd_config.d/sshd_config.conf
+COPY ./ssh/etc/samba/smb.conf /etc/samba/smb.conf
+COPY ./ssh/etc/conf.d/samba /etc/conf.d/samba
+COPY ./ssh/etc/nsswitch.conf /etc/nsswitch.conf
+COPY ./ssh/etc/pam.d/base-account /etc/pam.d/base-account
+COPY ./ssh/etc/pam.d/base-auth /etc/pam.d/base-auth
+COPY ./ssh/etc/pam.d/base-password /etc/pam.d/base-password
+COPY ./ssh/etc/pam.d/base-session /etc/pam.d/base-session
+COPY ./ssh/etc/skel /etc/skel
+# net ads join -S alien.moon.mine -U Administrator
