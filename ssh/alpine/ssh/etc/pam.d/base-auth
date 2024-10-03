@@ -1,7 +1,7 @@
 # basic PAM configuration for Alpine.
 
-auth required pam_unix.so nullok try_first_pass
-auth sufficient pam_winbind.so use_first_pass cached_login
+auth required pam_unix.so nullok try_first_pass debug
+auth sufficient pam_winbind.so use_first_pass debug
 auth required pam_nologin.so
 auth required pam_env.so
 

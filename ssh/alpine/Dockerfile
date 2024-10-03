@@ -17,6 +17,7 @@ RUN apk update && apk add \
     heimdal \
     linux-pam \
     musl-nscd \
+    nss-pam-ldapd \
     openrc \
     openssh-server-krb5 \
     pam-krb5 \
@@ -44,4 +45,4 @@ COPY ./ssh/etc/pam.d/base-auth /etc/pam.d/base-auth
 COPY ./ssh/etc/pam.d/base-password /etc/pam.d/base-password
 COPY ./ssh/etc/pam.d/base-session /etc/pam.d/base-session
 COPY ./ssh/etc/skel /etc/skel
-# net ads join -S alien.moon.mine -U Administrator
+COPY ./ssh/etc/motd /etc/motd
