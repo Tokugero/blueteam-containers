@@ -30,7 +30,8 @@ RUN apk update && apk add \
     --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing/
 
 RUN mkdir -p /run/openrc && touch /run/openrc/softlevel && \
-    ln -s /usr/sbin/sshd.krb5 /usr/sbin/sshd
+    ln -s /usr/sbin/sshd.krb5 /usr/sbin/sshd && \
+    mkdir -p /var/lib/samba/private 
 
 #Copy busybox and openssh from buildbusybox and buildssh
 COPY --from=buildbusybox /bin/busybox /bin/busybox
