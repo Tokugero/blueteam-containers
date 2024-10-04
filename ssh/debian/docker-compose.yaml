@@ -1,0 +1,19 @@
+services:
+  debian-ssh:
+    image: debianssh
+    ports:
+    - 3333:22
+    # These are strictly necessary through the NAT as the DNS server will return internal IPs
+    dns:
+      - 10.100.136.254
+    extra_hosts:
+     - kerberos.alien.moon.mine:10.100.136.254
+     - alien.moon.mine:10.100.136.254
+    # End NAT config
+    environment:
+      - DOMAIN_PASSWORD=LowCostLunar1@
+      - DOMAIN_USERNAME=Administrator
+      - REALM=ALIEN.MOON.MINE
+      - AD_HOSTNAME=test
+      - ROOT_PASSWORD=password
+      - ROOT_PUB_KEY=<public key to be copied to skel & root>

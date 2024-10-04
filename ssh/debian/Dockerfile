@@ -23,5 +23,6 @@ RUN sed -i -e "s/-f//g" /etc/default/sssd
 
 COPY ./ssh/entrypoint.sh /entrypoint.sh
 COPY ./ssh/etc/pam.d/common-session /etc/pam.d/common-session
+COPY ./ssh/etc/krb5.conf /etc/krb5.conf
 
 CMD ["/bin/sh", "-c", "/entrypoint.sh"]
