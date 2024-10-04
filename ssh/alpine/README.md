@@ -1,12 +1,10 @@
-TODO:
-auto join script
-1) update /etc/hosts
-1) update /etc/resolv.conf
-1) update any refrence to ALIEN.MOON.MINE as appropriate
-1) mount overrides as appropriate
-1) echo "password" | net ads join -S <realm> -U Administrator
-1) rc-status # init the init
-1) rc-service nscd start
-1) rc-service samba start
-1) rc-service sshd start
-1) test - `id administrator` `getent passwd administrator`
+# Alpine SSH
+
+This container exists because places like Phoenix, AZ exist: To spit in the face of any dieties that are listening.
+
+This isn't the fastest container, and it sure isn't the most pleasant. But there's busybox and you should probably just give this service the full root gambit (hostmode networking, IPC, and PID exposure from the host.)
+
+I'm sorry blue team.
+
+## Notes
+> It may not strictly be necessary to have everything in here as it is. As of the time of publishing, this joins the domain and authenticates successfully - solving a many year long problem with Alpine in this competition. If you find optimizations, please submit a PR and contribute to this mess of a solution.
