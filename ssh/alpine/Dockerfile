@@ -26,24 +26,28 @@ RUN apk update && apk add \
     samba-libnss-winbind \
     samba-winbind \
     samba-winbind-clients \
-    sysklogd \
     --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing/
 
+    # Prepare openrc to manage the annoying bits
 RUN mkdir -p /run/openrc && touch /run/openrc/softlevel && \
+    # Link the special version fo sshd
     ln -s /usr/sbin/sshd.krb5 /usr/sbin/sshd && \
-    mkdir -p /var/lib/samba/private 
+    # Initiate samba db directory
+    mkdir -p /var/lib/samba/private && \
+    # bad ideas here, set suid for busybox so users can `su root`
+    chmod 4755 /bin/busybox
 
 #Copy busybox and openssh from buildbusybox and buildssh
 COPY --from=buildbusybox /bin/busybox /bin/busybox
-COPY ./ssh/etc/krb5.conf /etc/krb5.conf
-COPY ./ssh/etc/pam.d/base-session /etc/pam.d/base-session
-COPY ./ssh/etc/ssh/sshd_config.d/sshd_config.conf /etc/ssh/sshd_config.d/sshd_config.conf
-COPY ./ssh/etc/samba/smb.conf /etc/samba/smb.conf
 COPY ./ssh/etc/conf.d/samba /etc/conf.d/samba
+COPY ./ssh/etc/krb5.conf /etc/krb5.conf
+COPY ./ssh/etc/motd /etc/motd
 COPY ./ssh/etc/nsswitch.conf /etc/nsswitch.conf
 COPY ./ssh/etc/pam.d/base-account /etc/pam.d/base-account
 COPY ./ssh/etc/pam.d/base-auth /etc/pam.d/base-auth
 COPY ./ssh/etc/pam.d/base-password /etc/pam.d/base-password
 COPY ./ssh/etc/pam.d/base-session /etc/pam.d/base-session
+COPY ./ssh/etc/pam.d/base-session-noninteractive /etc/pam.d/base-session-noninteractive
+COPY ./ssh/etc/samba/smb.conf /etc/samba/smb.conf
 COPY ./ssh/etc/skel /etc/skel
-COPY ./ssh/etc/motd /etc/motd
+COPY ./ssh/etc/ssh/sshd_config.d/sshd_config.conf /etc/ssh/sshd_config.d/sshd_config.conf

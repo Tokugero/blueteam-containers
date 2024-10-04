@@ -1,7 +1,6 @@
 # basic PAM configuration for Alpine.
 
 session include base-session-noninteractive
-session sufficient pam_mkhomedir.so umask=077 skel=/etc/skel debug
 # potential providers that set up session stuff / a XDG_RUNTIME_DIR
 -session optional pam_rundir.so
 -session optional pam_elogind.so
