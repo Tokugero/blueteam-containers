@@ -1,0 +1,25 @@
+services:
+  alpine-ssh:
+    image: alpinessh
+    ports:
+    - 3333:22
+    # These are strictly necessary through the NAT as the DNS server will return internal IPs
+    dns:
+      - 10.100.136.254
+    dns_search: alien.moon.mine
+    extra_hosts:
+     - kerberos.alien.moon.mine:10.100.136.254
+     - alien.moon.mine:10.100.136.254
+    # End NAT config
+    environment:
+      - WORKGROUP=ALIEN
+      - HOSTNAME=CHARONSSH
+      - REALM=ALIEN.MOON.MINE
+      - DOMAIN=alien.moon.mine
+      - PASS_DOMAIN=kerberos.alien.moon.mine
+      - BASE_DN=dc=alien,dc=moon,dc=mine
+      - BIND_USER=Administrator
+      - BIND_DN=CN=Administrator,DC=alien,DC=moon,DC=mine
+      - BIND_PW=<domainpassword>
+      - ROOTPASS=<localpassword>
+      - SSH_PUBKEY=<pubkey>

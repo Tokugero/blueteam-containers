@@ -51,3 +51,6 @@ COPY ./ssh/etc/pam.d/base-session-noninteractive /etc/pam.d/base-session-noninte
 COPY ./ssh/etc/samba/smb.conf /etc/samba/smb.conf
 COPY ./ssh/etc/skel /etc/skel
 COPY ./ssh/etc/ssh/sshd_config.d/sshd_config.conf /etc/ssh/sshd_config.d/sshd_config.conf
+COPY ./ssh/entrypoint.sh /entrypoint.sh
+
+CMD ["/entrypoint.sh"]
