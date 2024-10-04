@@ -11,9 +11,9 @@ services:
      - alien.moon.mine:10.100.136.254
     # End NAT config
     environment:
-      - DOMAIN_PASSWORD=LowCostLunar1@
+      - DOMAIN_PASSWORD=<AD admin password>
       - DOMAIN_USERNAME=Administrator
       - REALM=ALIEN.MOON.MINE
       - AD_HOSTNAME=test
-      - ROOT_PASSWORD=password
+      - ROOT_PASSWORD=<password>
       - ROOT_PUB_KEY=<public key to be copied to skel & root>
