@@ -3,6 +3,7 @@
 echo $DOMAIN_PASSWORD | realm join --unattended -U $DOMAIN_USERNAME $REALM --computer-name $AD_HOSTNAME --install=/ -v
 sed -i -e "s/use_fully_qualified_names = True/use_fully_qualified_names = False/g" /etc/sssd/sssd.conf
 sed -i -e "s/fallback_homedir = \/home\/%u@%d/fallback_homedir = \/home\/%u/g" /etc/sssd/sssd.conf
+echo "ad_hostname=$AD_HOSTNAME.$REALM" >> /etc/sssd/sssd.conf
 
 service sssd restart
 

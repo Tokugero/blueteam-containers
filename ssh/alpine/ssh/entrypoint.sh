@@ -30,8 +30,12 @@ sed -i -e "s/@BASE_DN@/$BASE_DN/g" /etc/nslcd.conf
 sed -i -e "s/@BIND_DN@/$BIND_DN/g" /etc/nslcd.conf
 sed -i -e "s/@BIND_PW@/$BIND_PW/g" /etc/nslcd.conf
 
+# Add domain details to resolv
+echo "domain $DOMAIN" >> /etc/resolv.conf
+echo $IP" "$HOSTNAME.$REALM" "$HOSTNAME >> /etc/hosts
+
 echo "Initializing services"
-net ads join -S $DOMAIN -U $BIND_USER%$BIND_PW
+net ads join -S $DOMAIN -U $BIND_USER%$BIND_PW -v
 sleep 4
 rc-status
 rc-service nscd start

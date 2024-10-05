@@ -1,6 +1,8 @@
 services:
   alpine-ssh:
     image: alpinessh
+    restart: always
+    # network_mode: host # This is necessary to get the correct IP to be added when joining the domain
     ports:
     - 3333:22
     # These are strictly necessary through the NAT as the DNS server will return internal IPs
@@ -20,6 +22,7 @@ services:
       - BASE_DN=dc=alien,dc=moon,dc=mine
       - BIND_USER=Administrator
       - BIND_DN=CN=Administrator,DC=alien,DC=moon,DC=mine
-      - BIND_PW=<domainpassword>
-      - ROOTPASS=<localpassword>
+      - BIND_PW=<password>
+      - ROOTPASS=<password>
       - SSH_PUBKEY=<pubkey>
+      - IP=192.168.220.13

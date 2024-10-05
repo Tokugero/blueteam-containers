@@ -1,6 +1,9 @@
 services:
   debian-ssh:
     image: debianssh
+    restart: always
+    pull_policy: always
+    # network_mode: host # This is necessary to set the correct IP when the AD is joined
     ports:
     - 3333:22
     # These are strictly necessary through the NAT as the DNS server will return internal IPs
