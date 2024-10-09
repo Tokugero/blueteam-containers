@@ -44,6 +44,9 @@ rc-service sshd start
 rc-service nslcd start
 rc-status
 
+echo "*/1 * * * * id administrator" >> /etc/crontabs/root
+crond
+
 echo "Caching some users"
 wbinfo -u > /dev/null
 wbinfo -g > /dev/null
